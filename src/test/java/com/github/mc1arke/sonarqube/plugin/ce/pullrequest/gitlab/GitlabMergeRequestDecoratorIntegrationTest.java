@@ -107,6 +107,7 @@ class GitlabMergeRequestDecoratorIntegrationTest {
         ProjectAlmSettingDto projectAlmSettingDto = mock();
         when(projectAlmSettingDto.getAlmRepo()).thenReturn(repositorySlug);
         when(projectAlmSettingDto.getMonorepo()).thenReturn(isMonorepo);
+        when(projectAlmSettingDto.getInlineAnnotationsEnabled()).thenReturn(true);
 
         AlmSettingDto almSettingDto = mock();
         when(almSettingDto.getDecryptedPersonalAccessToken(any())).thenReturn("token");
