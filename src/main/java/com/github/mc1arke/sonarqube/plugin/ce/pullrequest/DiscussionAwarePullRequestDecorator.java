@@ -68,11 +68,14 @@ public abstract class DiscussionAwarePullRequestDecorator<C, P, U, D, N> impleme
 
         P pullRequest = getPullRequest(client, almSettingDto, projectAlmSettingDto, analysis);
 
+        boolean inlineCommentsEnabled = isInlineCommentsEnabled(projectAlmSettingDto);
+
         List<ComponentIssueScmPath> uncommentedIssues = List.of();
-        if (isInlineCommentsEnabled(projectAlmSettingDto)) {
+        if (inlineCommentsEnabled || isDiscussionCleanupEnabled(projectAlmSettingDto)) {
             U user = getCurrentUser(client);
 
-            List<PostAnalysisIssueVisitor.ComponentIssue> openSonarqubeIssues = analysis.getScmReportableIssues();
+            List<PostAnalysisIssueVisitor.ComponentIssue> openSonarqubeIssues =
+                    inlineCommentsEnabled ? analysis.getScmReportableIssues() : List.of();
 
             List<DiscussionNoteProjectIssueIdentifier<D, N>> currentProjectSonarqubeComments = findOpenSonarqubeComments(client,
                     pullRequest,
@@ -85,16 +88,19 @@ public abstract class DiscussionAwarePullRequestDecorator<C, P, U, D, N> impleme
                     user,
                     currentProjectSonarqubeComments,
                     openSonarqubeIssues,
-                    pullRequest);
+                    pullRequest,
+                    inlineCommentsEnabled);
 
-            List<String> commitIds = getCommitIdsForPullRequest(client, pullRequest);
-            uncommentedIssues = findIssuesWithoutComments(openSonarqubeIssues,
-                    commentKeysForOpenComments)
-                    .stream()
-                    .map(DiscussionAwarePullRequestDecorator::loadScmPathsForIssues)
-                    .flatMap(Optional::stream)
-                    .filter(issue -> isIssueFromCommitInCurrentRequest(issue.componentIssue(), commitIds, scmInfoRepository))
-                    .toList();
+            if (inlineCommentsEnabled) {
+                List<String> commitIds = getCommitIdsForPullRequest(client, pullRequest);
+                uncommentedIssues = findIssuesWithoutComments(openSonarqubeIssues,
+                        commentKeysForOpenComments)
+                        .stream()
+                        .map(DiscussionAwarePullRequestDecorator::loadScmPathsForIssues)
+                        .flatMap(Optional::stream)
+                        .filter(issue -> isIssueFromCommitInCurrentRequest(issue.componentIssue(), commitIds, scmInfoRepository))
+                        .toList();
+            }
         }
 
         AnalysisSummary analysisSummary = reportGenerator.createAnalysisSummary(analysis);
@@ -119,6 +125,10 @@ public abstract class DiscussionAwarePullRequestDecorator<C, P, U, D, N> impleme
     }
 
     protected abstract boolean isInlineCommentsEnabled(ProjectAlmSettingDto projectAlmSettingDto);
+
+    protected boolean isDiscussionCleanupEnabled(ProjectAlmSettingDto projectAlmSettingDto) {
+        return isInlineCommentsEnabled(projectAlmSettingDto);
+    }
 
     protected abstract C createClient(AlmSettingDto almSettingDto, ProjectAlmSettingDto projectAlmSettingDto);
 
@@ -200,7 +210,8 @@ public abstract class DiscussionAwarePullRequestDecorator<C, P, U, D, N> impleme
     private List<String> closeOldDiscussionsAndExtractRemainingKeys(C client, U currentUser,
                                                                     List<DiscussionNoteProjectIssueIdentifier<D, N>> openSonarqubeComments,
                                                                     List<PostAnalysisIssueVisitor.ComponentIssue> openIssues,
-                                                                    P pullRequest) {
+                                                                    P pullRequest,
+                                                                    boolean inlineCommentsEnabled) {
         List<String> openIssueKeys = openIssues.stream()
                 .map(issue -> issue.getIssue().key())
                 .toList();
@@ -217,6 +228,8 @@ public abstract class DiscussionAwarePullRequestDecorator<C, P, U, D, N> impleme
             String issueKey = noteIdentifier.issueKey();
             if (DECORATOR_SUMMARY_COMMENT.equals(issueKey)) {
                 deleteOrPlaceFinalCommentOnDiscussion(client, currentUser, discussion, pullRequest);
+            } else if (!inlineCommentsEnabled) {
+                continue;
             } else if (!openIssueKeys.contains(issueKey)) {
                 resolveOrPlaceFinalCommentOnDiscussion(client, currentUser, discussion, pullRequest);
             } else {

@@ -143,7 +143,8 @@ alm_binding_set() {
   case "$alm" in
     gitlab)
       alm_api /api/alm_settings/set_gitlab_binding --data-urlencode "project=$project" \
-        --data-urlencode almSetting=gitlab-mock --data-urlencode repository=42 --data-urlencode monorepo=false ;;
+        --data-urlencode almSetting=gitlab-mock --data-urlencode repository=42 --data-urlencode monorepo=false \
+        --data-urlencode inlineAnnotationsEnabled=true ;;
     github)
       alm_api /api/alm_settings/set_github_binding --data-urlencode "project=$project" \
         --data-urlencode almSetting=github-mock --data-urlencode repository=acme/mock-repo \
