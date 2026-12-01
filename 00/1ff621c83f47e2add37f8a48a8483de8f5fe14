@@ -1,0 +1,31 @@
+src/main/java/com/github/mc1arke/sonarqube/plugin/ce/pullrequest/DiscussionAwarePullRequestDecorator.java
+  s_56cbe795c27a7b::t_27dcab7121d9bb 71-72,74,77-78,91-103,129-132,213-214,231-232
+scripts/integration-test/alm.sh
+  s_56cbe795c27a7b::t_eeb81c75efc207 146-147
+src/test/java/com/github/mc1arke/sonarqube/plugin/ce/pullrequest/gitlab/GitlabMergeRequestDecoratorTest.java
+  s_56cbe795c27a7b::t_27d34f00bb1ea0 116
+src/main/java/com/github/mc1arke/sonarqube/plugin/server/pullrequest/ws/binding/action/SetGitlabBindingAction.java
+  s_56cbe795c27a7b::t_f013e95e18b40f 21-22,32,42,52-53
+src/test/java/com/github/mc1arke/sonarqube/plugin/ce/pullrequest/gitlab/GitlabMergeRequestDecoratorIntegrationTest.java
+  s_56cbe795c27a7b::t_eb2ff8f5dc08ab 110
+src/test/java/com/github/mc1arke/sonarqube/plugin/server/pullrequest/ws/binding/action/SetGitlabBindingActionTest.java
+  s_56cbe795c27a7b::t_c61e2b9a4de115 58-62,82,87,89
+src/main/java/com/github/mc1arke/sonarqube/plugin/ce/pullrequest/gitlab/GitlabMergeRequestDecorator.java
+  s_56cbe795c27a7b::t_b91f9202c56ad3 49,74-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "001ff621c83f47e2add37f8a48a8483de8f5fe14",
+  "prompts": {},
+  "sessions": {
+    "s_56cbe795c27a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ab74e19-0356-49fb-b972-cc85863af3ab",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}
