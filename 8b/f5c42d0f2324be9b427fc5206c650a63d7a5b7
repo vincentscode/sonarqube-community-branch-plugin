@@ -1,0 +1,30 @@
+.github/workflows/codeql-analysis.yml
+  s_56cbe795c27a7b::t_4ca5b51daf1bf6 30
+  s_56cbe795c27a7b::t_b20d5cd5b4f7ba 27
+.github/workflows/build.yml
+  s_56cbe795c27a7b::t_44262893d21ba2 60,139
+  s_56cbe795c27a7b::t_64c93100e3cbc2 67,146
+  s_56cbe795c27a7b::t_2fa135563f34ae 59,62
+  s_56cbe795c27a7b::t_7e2ff4ddd4969d 31,57,93,134,207
+  s_56cbe795c27a7b::t_b2ecfbe33a09b6 98,100
+.github/workflows/sync-upstream.yml
+  s_56cbe795c27a7b::t_3a8171b4ffa485 27
+patches/0001-gitlab-comments-configuration.patch
+  s_56cbe795c27a7b::t_7f16751c9d1063 1,4-12,15,18,32,34,41,45-46,51-52,54,59,63-64,69-70,72,77,88,90,98-99,108,171,214-216
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8bf5c42d0f2324be9b427fc5206c650a63d7a5b7",
+  "prompts": {},
+  "sessions": {
+    "s_56cbe795c27a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ab74e19-0356-49fb-b972-cc85863af3ab",
+        "model": "unknown"
+      },
+      "human_author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
