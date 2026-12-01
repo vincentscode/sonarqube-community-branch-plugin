@@ -1,0 +1,23 @@
+.github/workflows/build.yml
+  s_56cbe795c27a7b::t_3d29b3ca5f1c60 1,15-21,32-34,42-47,129-130,166-167,185,190,197-199,201-203,206,209-210,212-213,215-216,218-220,222-231
+.github/workflows/codeql-analysis.yml
+  s_56cbe795c27a7b::t_7c1df1500316fb 5,9
+.github/workflows/sync-upstream.yml
+  s_56cbe795c27a7b::t_843e761b0c4d8b 1-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a452d5c2968e97abf5cf4622cd2ff13b3f615b98",
+  "prompts": {},
+  "sessions": {
+    "s_56cbe795c27a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ab74e19-0356-49fb-b972-cc85863af3ab",
+        "model": "unknown"
+      },
+      "human_author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
