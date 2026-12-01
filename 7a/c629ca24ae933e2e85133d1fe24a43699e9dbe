@@ -1,0 +1,19 @@
+gradle.properties
+  s_56cbe795c27a7b::t_2e4e7f9df032ec 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7ac629ca24ae933e2e85133d1fe24a43699e9dbe",
+  "prompts": {},
+  "sessions": {
+    "s_56cbe795c27a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ab74e19-0356-49fb-b972-cc85863af3ab",
+        "model": "unknown"
+      },
+      "human_author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
