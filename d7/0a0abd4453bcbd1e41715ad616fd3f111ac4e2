@@ -1,0 +1,14 @@
+.github/workflows/integration-test.yml
+  h_1713c88b49bf15 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d70a0abd4453bcbd1e41715ad616fd3f111ac4e2",
+  "prompts": {},
+  "humans": {
+    "h_1713c88b49bf15": {
+      "author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
