@@ -1,0 +1,26 @@
+.github/workflows/integration-test.yml
+  h_1713c88b49bf15 9
+.env
+  s_56cbe795c27a7b::t_1c41e1f84043fa 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1cfebc481bf8e5fde7c0f18fdcb85307d12debb9",
+  "prompts": {},
+  "humans": {
+    "h_1713c88b49bf15": {
+      "author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  },
+  "sessions": {
+    "s_56cbe795c27a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ab74e19-0356-49fb-b972-cc85863af3ab",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
