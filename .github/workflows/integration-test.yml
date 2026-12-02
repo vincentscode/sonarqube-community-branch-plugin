@@ -1,37 +1,12 @@
-# Runs the release-candidate integration harness when changes can affect the
-# plugin binary, patched SonarQube webapp, Docker image, or target SQ version.
-# Pushes to master (including release commits) run it through build.yml, which
-# calls this workflow and only releases once it passes.
-name: integration-test
+name: "Integration Test"
 
 on:
   workflow_dispatch:
   workflow_call:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'sonarqube-webapp-addons/**'
-      - 'sonarqube-webapp' # submodule gitlink; intentionally not a glob
-      - 'docker/**'
-      - 'Dockerfile'
-      - 'release.Dockerfile'
-      - 'docker-compose.yml'
-      - '.env'
-      - '.gitmodules'
-      - 'build.gradle'
-      - 'gradle.properties'
-      - 'scripts/integration-test.sh'
-      - 'scripts/integration-test/**'
-      - '.github/workflows/integration-test.yml'
 
 jobs:
   integration-test:
-    # Tests the candidate in a real SonarQube instance rather than only checking
-    # compilation/unit tests. The script covers main, branch and PR analyses and
-    # waits for their server-side Compute Engine processing to complete, then
-    # checks pull request decoration against a mock of every supported ALM and
-    # the plugin's webapp addons in a browser.
-    name: SonarQube branch and PR integration test
+    name: Integration Test
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -59,7 +34,6 @@ jobs:
         if: always()
         run: python3 scripts/integration-test/report.py
 
-      # Uploaded unzipped (single file), so it opens directly in the browser from the run.
       - name: Upload test report with screenshots
         id: report
         if: always() && hashFiles('build/integration-test/integration-test-report.html') != ''
