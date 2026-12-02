@@ -1,0 +1,14 @@
+gradle.properties
+  h_1713c88b49bf15 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "97aec720461a1a4858125c5d029848d319b9a983",
+  "prompts": {},
+  "humans": {
+    "h_1713c88b49bf15": {
+      "author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
