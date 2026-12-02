@@ -3,22 +3,6 @@ name: "Integration Test"
 on:
   workflow_dispatch:
   workflow_call:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'sonarqube-webapp-addons/**'
-      - 'sonarqube-webapp'
-      - 'docker/**'
-      - 'Dockerfile'
-      - 'release.Dockerfile'
-      - 'docker-compose.yml'
-      - '.env'
-      - '.gitmodules'
-      - 'build.gradle'
-      - 'gradle.properties'
-      - 'scripts/integration-test.sh'
-      - 'scripts/integration-test/**'
-      - '.github/workflows/integration-test.yml'
 
 jobs:
   integration-test:
