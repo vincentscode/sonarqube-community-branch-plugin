@@ -1,0 +1,12 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c0b0484a9ef260873f63fa3754bc2626d372d1eb",
+  "prompts": {},
+  "humans": {
+    "h_1713c88b49bf15": {
+      "author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
