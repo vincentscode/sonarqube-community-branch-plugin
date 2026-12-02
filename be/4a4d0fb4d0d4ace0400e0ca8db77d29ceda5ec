@@ -1,0 +1,23 @@
+.github/workflows/build.yml
+  s_56cbe795c27a7b::t_487471f8cb50fe 125-131,133
+.github/workflows/integration-test.yml
+  s_56cbe795c27a7b::t_0456db675365e0 3-4,9,40
+patches/0001-gitlab-comments-configuration.patch
+  s_56cbe795c27a7b::t_97f0da1d19add4 1,6-29,31,34,40-41,51,56-58,60,69,80,91,101,111,114-115,122,173-184,186,189,229-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be4a4d0fb4d0d4ace0400e0ca8db77d29ceda5ec",
+  "prompts": {},
+  "sessions": {
+    "s_56cbe795c27a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ab74e19-0356-49fb-b972-cc85863af3ab",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
