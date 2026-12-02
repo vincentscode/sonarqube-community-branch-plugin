@@ -1,0 +1,17 @@
+.github/workflows/integration-test.yml
+  h_1713c88b49bf15 1
+  h_1713c88b49bf15 10
+.github/dependabot.yml
+  h_1713c88b49bf15 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0878609bc0b54411826a982b709487a379eec60a",
+  "prompts": {},
+  "humans": {
+    "h_1713c88b49bf15": {
+      "author": "Vincent Schmandt <schmandt@pulsar-photonics.de>"
+    }
+  }
+}
