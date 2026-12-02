@@ -6,7 +6,7 @@ on:
 
 jobs:
   integration-test:
-    name: SonarQube branch and PR integration test
+    name: Integration Test
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
